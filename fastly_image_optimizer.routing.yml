@@ -1,0 +1,7 @@
+fastly_image_optimizer.settings:
+  path: '/admin/config/media/fastly-image-optimizer'
+  defaults:
+    _form: '\Drupal\fastly_image_optimizer\Form\FastlyIOSettingsForm'
+    _title: 'Fastly Image Optimizer'
+  requirements:
+    _permission: 'administer site configuration'

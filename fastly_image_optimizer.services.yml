@@ -1,0 +1,14 @@
+services:
+  fastly_image_optimizer.url_builder:
+    class: Drupal\fastly_image_optimizer\FastlyIOUrlBuilder
+    arguments:
+      - '@entity_type.manager'
+      - '@config.factory'
+      - '@file_url_generator'
+
+  fastly_image_optimizer.twig_extension:
+    class: Drupal\fastly_image_optimizer\TwigExtension\FastlyIOTwigExtension
+    arguments:
+      - '@fastly_image_optimizer.url_builder'
+    tags:
+      - { name: twig.extension }

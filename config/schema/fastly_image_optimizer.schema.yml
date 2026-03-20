@@ -1,0 +1,169 @@
+fastly_image_optimizer.settings:
+  type: config_object
+  label: 'Fastly Image Optimizer settings'
+  mapping:
+    enabled:
+      type: boolean
+      label: 'Enable Fastly IO URL rewriting'
+    base_url:
+      type: string
+      label: 'Base URL override for image paths'
+
+image.effect.fastly_io_resize:
+  type: mapping
+  label: 'Fastly IO Resize'
+  mapping:
+    width:
+      type: integer
+      label: 'Width'
+    height:
+      type: integer
+      label: 'Height'
+    fit:
+      type: string
+      label: 'Fit mode'
+    resize_filter:
+      type: string
+      label: 'Resize filter'
+
+image.effect.fastly_io_crop:
+  type: mapping
+  label: 'Fastly IO Crop'
+  mapping:
+    crop_width:
+      type: string
+      label: 'Crop width'
+    crop_height:
+      type: string
+      label: 'Crop height'
+    position_mode:
+      type: string
+      label: 'Position mode'
+    x:
+      type: string
+      label: 'X position'
+    y:
+      type: string
+      label: 'Y position'
+    offset_x:
+      type: string
+      label: 'Offset X'
+    offset_y:
+      type: string
+      label: 'Offset Y'
+    smart:
+      type: boolean
+      label: 'Smart crop'
+    safe:
+      type: boolean
+      label: 'Safe mode'
+
+image.effect.fastly_io_format:
+  type: mapping
+  label: 'Fastly IO Format'
+  mapping:
+    format:
+      type: string
+      label: 'Output format'
+    quality:
+      type: integer
+      label: 'Quality'
+    optimize:
+      type: boolean
+      label: 'Auto optimize'
+    auto_format:
+      type: boolean
+      label: 'Auto format'
+
+image.effect.fastly_io_orientation:
+  type: mapping
+  label: 'Fastly IO Orientation'
+  mapping:
+    orient:
+      type: string
+      label: 'Orientation'
+
+image.effect.fastly_io_color_adjust:
+  type: mapping
+  label: 'Fastly IO Color Adjustment'
+  mapping:
+    brightness:
+      type: string
+      label: 'Brightness'
+    contrast:
+      type: string
+      label: 'Contrast'
+    saturation:
+      type: string
+      label: 'Saturation'
+    black_white:
+      type: boolean
+      label: 'Black and white'
+
+image.effect.fastly_io_filters:
+  type: mapping
+  label: 'Fastly IO Filters'
+  mapping:
+    blur:
+      type: string
+      label: 'Blur'
+    sharpen:
+      type: string
+      label: 'Sharpen'
+
+image.effect.fastly_io_canvas:
+  type: mapping
+  label: 'Fastly IO Canvas'
+  mapping:
+    mode:
+      type: string
+      label: 'Mode (canvas or pad)'
+    width:
+      type: string
+      label: 'Width'
+    height:
+      type: string
+      label: 'Height'
+    position_mode:
+      type: string
+      label: 'Position mode'
+    x:
+      type: string
+      label: 'X position'
+    y:
+      type: string
+      label: 'Y position'
+    offset_x:
+      type: string
+      label: 'Offset X'
+    offset_y:
+      type: string
+      label: 'Offset Y'
+    bg_color:
+      type: string
+      label: 'Background color'
+
+image.effect.fastly_io_trim:
+  type: mapping
+  label: 'Fastly IO Trim'
+  mapping:
+    top:
+      type: string
+      label: 'Top'
+    right:
+      type: string
+      label: 'Right'
+    bottom:
+      type: string
+      label: 'Bottom'
+    left:
+      type: string
+      label: 'Left'
+
+image.effect.fastly_io_dpr:
+  type: mapping
+  label: 'Fastly IO DPR'
+  mapping:
+    dpr:
+      type: string
+      label: 'Device pixel ratio'

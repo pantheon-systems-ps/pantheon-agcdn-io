@@ -1,0 +1,93 @@
+<?php
+
+/**
+ * @file
+ * Integrates Fastly Image Optimizer with Drupal Image Styles.
+ */
+
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
+use Drupal\image\ImageStyleInterface;
+
+/**
+ * Implements hook_ENTITY_TYPE_view_alter() for file entities.
+ *
+ * Rewrites image style URLs to use Fastly IO parameters when applicable.
+ */
+function fastly_image_optimizer_preprocess_image_style(&$variables) {
+  /** @var \Drupal\fastly_image_optimizer\FastlyIOUrlBuilder $url_builder */
+  $url_builder = \Drupal::service('fastly_image_optimizer.url_builder');
+
+  if (!$url_builder->isEnabled()) {
+    return;
+  }
+
+  $style_name = $variables['style_name'] ?? NULL;
+  if (!$style_name) {
+    return;
+  }
+
+  $uri = $variables['uri'] ?? NULL;
+  if (!$uri) {
+    return;
+  }
+
+  $io_url = $url_builder->buildUrl($uri, $style_name);
+  if ($io_url) {
+    // Replace the derivative URI with the Fastly IO URL.
+    $variables['uri'] = $io_url;
+    // Mark as external URL so Drupal doesn't try to process it as a stream.
+    $variables['attributes']['src'] = $io_url;
+  }
+}
+
+/**
+ * Implements hook_preprocess_image_formatter().
+ */
+function fastly_image_optimizer_preprocess_image_formatter(&$variables) {
+  if (empty($variables['image_style'])) {
+    return;
+  }
+
+  /** @var \Drupal\fastly_image_optimizer\FastlyIOUrlBuilder $url_builder */
+  $url_builder = \Drupal::service('fastly_image_optimizer.url_builder');
+
+  if (!$url_builder->isEnabled()) {
+    return;
+  }
+
+  $style_name = $variables['image_style'];
+  $item = $variables['item'] ?? NULL;
+  if (!$item) {
+    return;
+  }
+
+  $entity = $item->entity ?? NULL;
+  if (!$entity) {
+    return;
+  }
+
+  $uri = $entity->getFileUri();
+  $io_url = $url_builder->buildUrl($uri, $style_name);
+  if ($io_url) {
+    $variables['url'] = $io_url;
+    $variables['image']['#uri'] = $io_url;
+  }
+}
+
+/**
+ * Implements hook_preprocess_responsive_image().
+ */
+function fastly_image_optimizer_preprocess_responsive_image(&$variables) {
+  /** @var \Drupal\fastly_image_optimizer\FastlyIOUrlBuilder $url_builder */
+  $url_builder = \Drupal::service('fastly_image_optimizer.url_builder');
+
+  if (!$url_builder->isEnabled()) {
+    return;
+  }
+
+  if (!empty($variables['uri']) && !empty($variables['responsive_image_style_id'])) {
+    // Responsive image styles compose multiple image styles.
+    // The individual source URLs are handled at the image_style level.
+  }
+}

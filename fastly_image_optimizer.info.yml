@@ -1,0 +1,7 @@
+name: 'Fastly Image Optimizer'
+description: 'Integrates Fastly Image Optimizer (IO) with Drupal Image Styles, enabling CDN-based image transformations via URL parameters.'
+type: module
+core_version_requirement: ^10 || ^11
+package: Media
+dependencies:
+  - drupal:image

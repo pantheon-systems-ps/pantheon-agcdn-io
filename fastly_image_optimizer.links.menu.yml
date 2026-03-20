@@ -1,0 +1,5 @@
+fastly_image_optimizer.settings:
+  title: 'Fastly Image Optimizer'
+  description: 'Configure Fastly Image Optimizer integration with Drupal Image Styles.'
+  route_name: fastly_image_optimizer.settings
+  parent: system.admin_config_media
